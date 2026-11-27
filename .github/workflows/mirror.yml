@@ -1,8 +1,6 @@
 name: Mirror live site from Lovable
 on:
   workflow_dispatch:
-  push:
-    paths: ["tools/mirror.sh"]
 permissions:
   contents: write
 jobs:
