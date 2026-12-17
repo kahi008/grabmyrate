@@ -237,3 +237,4 @@ legend .opt, label .opt { font-weight: 400; color: var(--ink-2); }
 .feature-photo figcaption .brk { flex-basis: 100%; color: var(--ink-2); font-size: .82rem; }
 .join-guide { margin: 32px 0; max-width: none; }
 .join [data-for][hidden] { display: none; }
+.join-guide h2 { margin-top: 0; }
