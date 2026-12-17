@@ -16,7 +16,7 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   window.gtag("js", new Date());
-  window.gtag("config", GA4_ID, { site_name: "grabmyrate" });
+  window.gtag("config", GA4_ID, { site: "grabmyrate", linker: { domains: ["grabmyrate.com", "myhawaiidreamhome.com"] } });
   afterLoad(function () {
     var s = document.createElement("script"); s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
@@ -90,12 +90,26 @@
     if (dock && join && "IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         var e = es[0], below = e.boundingClientRect.top < 0;
-        dock.classList.toggle("show", !e.isIntersecting && below);
+        var on = !e.isIntersecting && below;
+        dock.classList.toggle("show", on);
+        dock.setAttribute("aria-hidden", on ? "false" : "true");
+        if (on) dock.removeAttribute("inert"); else dock.setAttribute("inert", "");
       }).observe(join);
     }
 
     var box = document.getElementById("join");
     if (!box) return;
+
+    /* Buttons that jump to the form put the cursor in it; "Join as an owner" also marks the person as selling */
+    var role = "";
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#join"]');
+      if (!a) return;
+      role = a.getAttribute("data-cta") === "who-seller" ? "seller" : role;
+      var sub = box.querySelector('[data-step="1"] .sub');
+      if (role === "seller" && sub) sub.textContent = "Free. Tell us your island, and we'll be in touch once we can feature homes through a licensed Hawaii broker.";
+      setTimeout(function () { var f = box.querySelector('[data-step="1"]:not([hidden]) input[name="name"]'); if (f) f.focus({ preventScroll: true }); }, 350);
+    });
     var f1 = box.querySelector('[data-step="1"]'), f2 = box.querySelector('[data-step="2"]'), done = box.querySelector('[data-step="3"]');
     var who = {};
     var started = false;
@@ -133,6 +147,7 @@
           window.fbq("track", "CompleteRegistration", { content_name: "grabmyrate waitlist", status: d.island });
           window.clarity("event", "waitlist_signup");
         }
+        if (role === "seller") { var r = f2.querySelector('input[name="looking_to"][value^="Selling"]'); if (r) r.checked = true; }
         show(f2);
       }).catch(function () {
         btn.disabled = false;
@@ -148,7 +163,7 @@
       var btn = f2.querySelector("button"); btn.disabled = true;
       say(f2, "Saving…");
       post("GrabMyRate waitlist details: " + who.name + (d.featured_home && d.featured_home.indexOf("Yes") === 0 ? " (wants Keaau home details)" : ""), Object.assign({}, who, d)).then(function () {
-        if (!isTest) send("waitlist_details", { looking_to: d.looking_to || "", va_status: d.va_status || "", timeline: d.timeline || "", featured_home: d.featured_home || "", gave_phone: d.phone ? "yes" : "no" });
+        if (!isTest) send("waitlist_details", { looking_to: d.looking_to || "", timeline: d.timeline || "", featured_home: d.featured_home || "", gave_phone: d.phone ? "yes" : "no" });
         show(done);
       }).catch(function () { btn.disabled = false; say(f2, "That didn't save. Try again, or text (808) 796-5007.", true); });
     });
