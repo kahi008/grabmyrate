@@ -101,7 +101,7 @@
     if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
       document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
         a.href = a.href.replace(/^sms:/, "tel:");
-        var t = a.lastChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^Text /, "Call or text ");
+        var t = a.lastChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^Text \(/, "Call or text (");
       });
     }
 
