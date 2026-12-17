@@ -1,5 +1,13 @@
-# GrabMyRate.com
+# grabmyrate.com
 
-The site's front end, served by GitHub Pages from `docs/`.
+Static waitlist site for GrabMyRate: Hawaii homes with assumable VA and FHA loans.
+Served by GitHub Pages from the root of `main`, with the custom domain in `CNAME`.
 
-`docs/` is a copy of the build Lovable published (made by the "Mirror live site from Lovable" workflow). Accounts, listings and the database still run on the project's Lovable Cloud backend; this repo only hosts the pages.
+- `index.html`: home page with the two-step waitlist form and the featured home
+- `assumable-mortgage-hawaii/`: guide page for search
+- `privacy/`: privacy page
+- `app.js`: analytics (shared GA4 and Meta pixel with myhawaiidreamhome.com) and the form
+- Signups are emailed through Web3Forms with subjects starting "GrabMyRate waitlist".
+  Add `?formtest=1` to a page URL to send a test that says TEST and counts no conversion.
+
+Loan wording must match the live house ads exactly. Never write "10% down".
