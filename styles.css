@@ -249,7 +249,8 @@ legend .opt, label .opt { font-weight: 400; color: var(--ink-2); }
 .pitch .join { margin-top: 18px; }
 @media (min-width: 960px) {
   .pitch { padding: 80px 0 96px; }
-  .pitch-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+  .pitch-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .pitch-copy { padding-top: 28px; position: sticky; top: 96px; }
   .pitch .join { margin-top: 0; justify-self: end; width: 100%; }
 }
 .btn-block { justify-content: center; }
@@ -267,3 +268,10 @@ legend { font-weight: 650; font-size: .95rem; }
 @media (min-width: 760px) { .steps.steps-3 { grid-template-columns: repeat(3, 1fr); } }
 .how-more { margin: 28px 0 0; }
 #faq .faq { max-width: 760px; }
+@media (max-width: 959px) {
+  .pitch { padding-top: 22px; }
+  .pitch h1 { font-size: 2.05rem; margin-bottom: .35em; }
+  .pitch .lede { font-size: 1.04rem; margin-bottom: 0; }
+  .pitch .lede-2 { display: none; }
+  .head-nav-min a { white-space: nowrap; }
+}
