@@ -56,7 +56,7 @@ p { margin: 0 0 1em; }
 .site-head { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
 .head-in { display: flex; align-items: center; gap: 22px; min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font: 800 1.18rem/1 var(--head); letter-spacing: -0.01em; white-space: nowrap; }
-.brand span { color: var(--ocean); }
+.brand .wm span { color: var(--ocean); }
 .brand svg { width: 30px; height: 30px; flex: none; }
 .head-nav { display: none; gap: 24px; margin-left: auto; }
 .head-nav a { color: var(--ink); font-weight: 600; text-decoration: none; font-size: .97rem; }
@@ -148,7 +148,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
 .means h3 { margin-bottom: .3em; }
 .means p { margin: 0; }
 .home-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 14px; }
-.side-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.side-card { align-self: start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .side-card h3 { margin-bottom: .5em; }
 .side-card ul { margin: 0; padding-left: 1.1em; }
 .side-card li { margin-bottom: .5em; }
@@ -205,7 +205,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
 .foot-grid { display: grid; gap: 18px; }
 @media (min-width: 860px) { .foot-grid { grid-template-columns: 1fr 1.6fr; gap: 40px; } }
 .site-foot .brand { color: #fff; }
-.site-foot .brand span { color: #8FD0DC; }
+.site-foot .brand .wm span { color: #8FD0DC; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
 
 /* Phone: a join button that appears after the hero form scrolls away */
