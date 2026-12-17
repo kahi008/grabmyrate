@@ -101,18 +101,19 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
 .done-mark svg { width: 30px; height: 30px; color: var(--ok); flex: none; margin-top: 2px; }
 
 /* Featured photo with the rate tag (the one bold element) */
-.feature-photo { position: relative; margin: 0; }
+.feature-photo { margin: 0; }
+.pw { position: relative; }
 .feature-photo .frame { border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--mist); }
 .feature-photo .frame img { width: 100%; height: 100%; object-fit: cover; }
 .feature-photo figcaption { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .feature-photo figcaption b { font-family: var(--head); font-size: 1.1rem; }
 .feature-photo figcaption span { color: var(--ink-2); }
-.rate-tag { position: absolute; left: -6px; bottom: 56px; transform: rotate(-4deg); transform-origin: left bottom; background: var(--lehua); color: #fff; padding: 12px 20px 13px 34px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 0 10px 22px -10px rgba(0,0,0,.5); filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
+.rate-tag { position: absolute; left: -6px; bottom: 18px; transform: rotate(-4deg); transform-origin: left bottom; background: var(--lehua); color: #fff; padding: 12px 20px 13px 34px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 0 10px 22px -10px rgba(0,0,0,.5); filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); }
 .rate-tag::before { content: ""; position: absolute; left: 14px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: #fff; opacity: .9; }
 .rate-tag .rate { display: block; font: 900 clamp(2.4rem, 1.8rem + 2.6vw, 3.6rem)/.95 var(--head); letter-spacing: -0.035em; }
 .rate-tag .what { display: block; font-weight: 650; font-size: .92rem; margin-top: 4px; }
 .rate-tag .apr { display: block; font-size: .85rem; opacity: .92; }
-@media (min-width: 960px) { .rate-tag { left: -26px; bottom: 70px; } }
+@media (min-width: 960px) { .rate-tag { left: -26px; bottom: 28px; } }
 @media (prefers-reduced-motion: no-preference) {
   .rate-tag { animation: tag-in .7s cubic-bezier(.2,.9,.3,1.2) .25s both; }
   @keyframes tag-in { from { opacity: 0; transform: rotate(-14deg) translateY(16px); } to { opacity: 1; transform: rotate(-4deg); } }
@@ -222,7 +223,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
   .hero-copy .lede { order: 2; margin-bottom: 18px; }
   .feature-photo { order: 3; margin: 6px 0 0 6px; }
   .join { order: 4; }
-  .rate-tag { bottom: 48px; padding: 9px 16px 10px 30px; }
+  .rate-tag { bottom: 12px; padding: 9px 16px 10px 30px; }
   .rate-tag .rate { font-size: 2.3rem; }
   .rate-tag .what { font-size: .82rem; }
 }
