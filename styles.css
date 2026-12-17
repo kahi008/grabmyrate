@@ -30,7 +30,7 @@ picture { display: contents; }
 a { color: var(--ocean); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid #2B8A9C; outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.08; margin: 0 0 .45em; text-wrap: balance; color: var(--ink); }
-h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.7rem); font-weight: 850; letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.4rem); font-weight: 850; letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.35rem); font-weight: 800; letter-spacing: -0.018em; }
 h3 { font-size: 1.15rem; font-weight: 750; letter-spacing: -0.005em; line-height: 1.25; }
 p { margin: 0 0 1em; }

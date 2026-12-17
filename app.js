@@ -101,7 +101,7 @@
       return d;
     };
     var say = function (form, msg, err) { var s = form.querySelector("[data-status]"); s.className = "form-status" + (err ? " err" : ""); s.textContent = msg; };
-    var show = function (el) { [f1, f2, done].forEach(function (x) { x.hidden = x !== el; }); var h = el.querySelector("h2"); if (h) h.focus({ preventScroll: true }); };
+    var show = function (el) { [f1, f2, done].forEach(function (x) { x.hidden = x !== el; }); var h = el.querySelector("h2"); if (h) h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 70) box.scrollIntoView({ block: "start" }); };
 
     f1.addEventListener("submit", function (e) {
       e.preventDefault();
