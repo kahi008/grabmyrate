@@ -30,6 +30,18 @@
   window.fbq("init", META_PIXEL_ID);
   window.fbq("track", "PageView");
 
+  /* Microsoft Clarity heat maps and session replays. Same project as the featured home's
+     site; every visit here is tagged site=grabmyrate so the two can be filtered apart. */
+  var CLARITY_ID = "zldupywu0n";
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+    afterLoad(function () {
+      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    });
+  })(window, document, "clarity", "script", CLARITY_ID);
+  window.clarity("set", "site", "grabmyrate");
+
   var send = function (name, params) { window.gtag("event", name, params || {}); };
 
   /* Which ad or site brought the visitor, so each signup says where it came from */
@@ -119,6 +131,7 @@
         if (!isTest) {
           send("sign_up", { method: "waitlist", island: d.island, site: "grabmyrate" });
           window.fbq("track", "CompleteRegistration", { content_name: "grabmyrate waitlist", status: d.island });
+          window.clarity("event", "waitlist_signup");
         }
         show(f2);
       }).catch(function () {
