@@ -86,15 +86,23 @@
     }, { passive: true });
 
     /* Phone dock: shows once the hero form is off screen, hides near the form */
-    var dock = document.querySelector(".dock"), join = document.getElementById("join");
+    var dock = document.querySelector(".dock"), join = document.getElementById("join"), joined = false;
     if (dock && join && "IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         var e = es[0], below = e.boundingClientRect.top < 0;
-        var on = !e.isIntersecting && below;
+        var on = !joined && !e.isIntersecting && below;
         dock.classList.toggle("show", on);
         dock.setAttribute("aria-hidden", on ? "false" : "true");
         if (on) dock.removeAttribute("inert"); else dock.setAttribute("inert", "");
       }).observe(join);
+    }
+
+    /* On a computer, the text buttons call instead (sms: links do nothing on most desktops) */
+    if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
+        a.href = a.href.replace(/^sms:/, "tel:");
+        var t = a.lastChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace(/^Text /, "Call or text ");
+      });
     }
 
     var box = document.getElementById("join");
@@ -105,9 +113,10 @@
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href="#join"]');
       if (!a) return;
-      role = a.getAttribute("data-cta") === "who-seller" ? "seller" : role;
+      var cta = a.getAttribute("data-cta");
+      if (cta === "who-seller") role = "seller"; else if (cta === "who-buyer") role = "";
       var sub = box.querySelector('[data-step="1"] .sub');
-      if (role === "seller" && sub) sub.textContent = "Free. Tell us your island, and we'll be in touch once we can feature homes through a licensed Hawaii broker.";
+      if (sub) { if (!sub.dataset.orig) sub.dataset.orig = sub.textContent; sub.textContent = role === "seller" ? "Free. Tell us your island and we'll be in touch. We never share or publish your loan details without your written OK." : sub.dataset.orig; }
       setTimeout(function () { var f = box.querySelector('[data-step="1"]:not([hidden]) input[name="name"]'); if (f) f.focus({ preventScroll: true }); }, 350);
     });
     var f1 = box.querySelector('[data-step="1"]'), f2 = box.querySelector('[data-step="2"]'), done = box.querySelector('[data-step="3"]');
@@ -127,7 +136,20 @@
       return d;
     };
     var say = function (form, msg, err) { var s = form.querySelector("[data-status]"); s.className = "form-status" + (err ? " err" : ""); s.textContent = msg; };
-    var show = function (el) { [f1, f2, done].forEach(function (x) { x.hidden = x !== el; }); var h = el.querySelector("h2"); if (h) h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 70) box.scrollIntoView({ block: "start" }); };
+    /* Step 2 asks owners about their loan and buyers about cash, timing and the featured home */
+    var fit = function () {
+      var v = (f2.querySelector('input[name="looking_to"]:checked') || {}).value || (role === "seller" ? "Selling" : "Buying");
+      var sel = v.indexOf("Selling") === 0, both = v === "Both";
+      f2.querySelectorAll("[data-for]").forEach(function (el) {
+        var on = el.getAttribute("data-for") === "seller" ? (sel || both) : (!sel || both);
+        el.hidden = !on;
+        if (el.tagName === "FIELDSET") el.disabled = !on;
+        el.querySelectorAll("input").forEach(function (i) { if (el.tagName !== "FIELDSET") i.disabled = !on; });
+      });
+    };
+    f2.addEventListener("change", function (e) { if (e.target.name === "looking_to") fit(); });
+    var show = function (el) { [f1, f2, done].forEach(function (x) { x.hidden = x !== el; });
+      if (el !== f1 && dock) { joined = true; dock.classList.remove("show"); dock.setAttribute("aria-hidden", "true"); dock.setAttribute("inert", ""); } var h = el.querySelector("h2"); if (h) h.focus({ preventScroll: true }); if (box.getBoundingClientRect().top < 70) box.scrollIntoView({ block: "start" }); };
 
     f1.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -141,13 +163,15 @@
       who = { name: d.name, email: d.email, island: d.island };
       var btn = f1.querySelector("button"); btn.disabled = true;
       say(f1, "Adding you…");
-      post("GrabMyRate waitlist: " + d.name + " (" + d.island + ")", d).then(function () {
+      if (role === "seller") d.looking_to = "Selling (joined as an owner)";
+      post("GrabMyRate waitlist: " + d.name + " (" + d.island + (role === "seller" ? ", owner" : "") + ")", d).then(function () {
         if (!isTest) {
           send("sign_up", { method: "waitlist", island: d.island, site: "grabmyrate" });
           window.fbq("track", "CompleteRegistration", { content_name: "grabmyrate waitlist", status: d.island });
           window.clarity("event", "waitlist_signup");
         }
         if (role === "seller") { var r = f2.querySelector('input[name="looking_to"][value^="Selling"]'); if (r) r.checked = true; }
+        fit();
         show(f2);
       }).catch(function () {
         btn.disabled = false;
@@ -163,7 +187,7 @@
       var btn = f2.querySelector("button"); btn.disabled = true;
       say(f2, "Saving…");
       post("GrabMyRate waitlist details: " + who.name + (d.featured_home && d.featured_home.indexOf("Yes") === 0 ? " (wants Keaau home details)" : ""), Object.assign({}, who, d)).then(function () {
-        if (!isTest) send("waitlist_details", { looking_to: d.looking_to || "", timeline: d.timeline || "", featured_home: d.featured_home || "", gave_phone: d.phone ? "yes" : "no" });
+        if (!isTest) send("waitlist_details", { looking_to: d.looking_to || "", timeline: d.timeline || "", featured_home: d.featured_home || "", cash_for_gap: d.cash_for_gap || "", seller_loan: d.seller_loan || "", gave_phone: d.phone ? "yes" : "no" });
         show(done);
       }).catch(function () { btn.disabled = false; say(f2, "That didn't save. Try again, or text (808) 796-5007.", true); });
     });

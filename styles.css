@@ -109,9 +109,9 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
 .feature-photo figcaption { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
 .feature-photo figcaption b { font-family: var(--head); font-size: 1.1rem; }
 .feature-photo figcaption span { color: var(--ink-2); }
-.rate-tag { position: absolute; left: 14px; bottom: 14px; background: var(--lehua); color: #fff; padding: 10px 16px 12px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
+.rate-tag { position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); background: var(--lehua); color: #fff; padding: 10px 16px 12px; border-radius: 10px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
 .rate-tag .what { display: block; font-weight: 650; font-size: .85rem; margin-bottom: 4px; }
-.rate-tag .nums { display: flex; gap: 18px; align-items: baseline; }
+.rate-tag .nums { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; }
 .rate-tag .nums > span { font-weight: 650; font-size: 1rem; white-space: nowrap; }
 .rate-tag b { font: 800 clamp(1.7rem, 1.3rem + 1.2vw, 2.3rem)/1 var(--head); letter-spacing: -0.03em; margin-right: 4px; }
 @media (min-width: 960px) {
@@ -233,3 +233,7 @@ fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
 .field-note { margin: 2px 0 0; font-size: .85rem; color: var(--ink-2); }
 legend .opt, label .opt { font-weight: 400; color: var(--ink-2); }
 @media (max-width: 859px) { .site-foot { padding-bottom: 96px; } }
+
+.feature-photo figcaption .brk { flex-basis: 100%; color: var(--ink-2); font-size: .82rem; }
+.join-guide { margin: 32px 0; max-width: none; }
+.join [data-for][hidden] { display: none; }
