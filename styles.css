@@ -275,3 +275,4 @@ legend { font-weight: 650; font-size: .95rem; }
   .pitch .lede-2 { display: none; }
   .head-nav-min a { white-space: nowrap; }
 }
+[tabindex="-1"]:focus { outline: none; }
